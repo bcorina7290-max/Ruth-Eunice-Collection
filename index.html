@@ -3067,6 +3067,18 @@ function changeMainImage(src, thumbElement) {
             }
             updateCartUI();
 
+            if (typeof gtag === 'function') {
+    gtag('event', 'add_to_cart', {
+        currency: 'BOB',
+        value: Number(currentProduct.price),
+        items: [{
+            item_id: String(currentProduct.id),
+            item_name: currentProduct.name,
+            price: Number(currentProduct.price),
+            quantity: 1
+        }]
+    });
+}
             
 const btn = document.getElementById('btn-add-cart-action');
 const originalText = btn.innerHTML;
@@ -3092,7 +3104,14 @@ setTimeout(() => {
         
 function buyNowDirect() {
     if (!currentProduct) return;
-
+if (typeof gtag === 'function') {
+    gtag('event', 'lo_quiero', {
+        product_name: currentProduct.name,
+        product_id: String(currentProduct.id),
+        value: Number(currentProduct.price),
+        currency: 'BOB'
+    });
+}
     const mensaje = `Hola, me interesa comprar este producto:
 
 *${currentProduct.name}*
